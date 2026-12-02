@@ -10,7 +10,7 @@ st.caption("Created by Dharshiny G")
 role=st.selectbox("Job role",["Python developer","Java Developer","Data Analyst","Full Stack developer"])
 key=st.secrets("GROQ_API_KEY")
 client=Groq(api_key=key)
-prompt "Generate 5 interview questions on"+role
+prompt = "Generate 5 interview questions on"+role
 if st.button("Generate response"):
   response=client.chat.completions.create(
     model="openai-gpt-oss-120b",
