@@ -8,7 +8,7 @@ st.title("AI Interview Assistant")
 st.caption("Created by Dharshiny G")
 
 role=st.selectbox("Job role",["Python developer","Java Developer","Data Analyst","Full Stack developer"])
-key=st.secrets("GROQ_API_KEY")
+key=st.secrets["GROQ_API_KEY"]
 client=Groq(api_key=key)
 prompt = "Generate 5 interview questions on"+role
 if st.button("Generate response"):
