@@ -25,7 +25,7 @@ prompt = f"Generate 5 {difficulty} level interview questions for the {role}"
 if st.button("Generate response"):
   with st.spinner("Generating response..."):
     response=client.chat.completions.create(
-      model="openai/gpt-oss-safeguard-20b","openai/gpt-oss-120b","qwen/qwen3.8-27b"
+      model="openai/gpt-oss-safeguard-20b","openai/gpt-oss-120b","qwen/qwen3.8-27b",
       messages=[{"role":"system","content":"You are a 10 years experienced technical interviewer"},
                 {"role":"user","content":prompt}],
       temperature=0.7)
