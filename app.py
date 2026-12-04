@@ -18,14 +18,14 @@ with st.sidebar.expander("Project Explanation"):
 
 role=st.selectbox("Job role",["Python developer","Java Developer","Data Analyst","Full Stack developer"])
 difficulty=st.selectbox("Difficulty",["Beginner","Intermediate","Advanced"])
-model=st.radio("Select AI Model",["GPT-oss20b","GPT-oss120b","Qwen"])
+model=st.radio("Select AI Model",["openai/gpt-oss-safeguard-20b","openai/gpt-oss-120b","qwen/qwen3.8-27b"])
 key=st.secrets["GROQ_API_KEY"]
 client=Groq(api_key=key)
 prompt = f"Generate 5 {difficulty} level interview questions for the {role}"
 if st.button("Generate response"):
   with st.spinner("Generating response..."):
     response=client.chat.completions.create(
-      model="openai/gpt-oss-safeguard-20b","openai/gpt-oss-120b","qwen/qwen3.8-27b",
+      model=model,
       messages=[{"role":"system","content":"You are a 10 years experienced technical interviewer"},
                 {"role":"user","content":prompt}],
       temperature=0.7)
