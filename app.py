@@ -18,6 +18,7 @@ with st.sidebar.expander("Project Explanation"):
 
 role=st.selectbox("Job role",["Python developer","Java Developer","Data Analyst","Full Stack developer"])
 difficulty=st.selectbox("Difficulty",["Beginner","Intermediate","Advanced"])
+model=st.radio("Select AI Model",["GPT-4o","GPT-4.1","Qwen"])
 key=st.secrets["GROQ_API_KEY"]
 client=Groq(api_key=key)
 prompt = f"Generate 5 {difficulty} level interview questions for the {role}"
