@@ -7,15 +7,26 @@ st.title("AI Interview Assistant")
 
 st.caption("Created by Dharshiny G")
 
+with st.sidebar.expander("Your Profile"):
+  name=st.text_input("Name")
+  year=st.text_input("Year")
+  college=st.text_input("College")
+  intro=st.text_area("Self Introduction")
+
+with st.sidebar.expander("Project Explanation"):
+  project=st.text_area("Project Description")
+
 role=st.selectbox("Job role",["Python developer","Java Developer","Data Analyst","Full Stack developer"])
+difficulty=st.selectbox("Difficulty",["Beginner","Intermediate","Advanced"])
 key=st.secrets["GROQ_API_KEY"]
 client=Groq(api_key=key)
-prompt = "Generate 5 interview questions on"+role
+prompt = f"Generate 5 {difficulty} level interview questions for the {role}"
 if st.button("Generate response"):
-  response=client.chat.completions.create(
-    model="openai/gpt-oss-120b",
-    messages=[{"role":"system","content":"You are a 10 years experienced technical interviewer"},
-              {"role":"user","content":prompt}],
-    temperature=0.7)
-  output=response.choices[0].message.content
-  st.write(output)
+  with st.spinner("Generating response..."):
+    response=client.chat.completions.create(
+      model="openai/gpt-oss-120b",
+      messages=[{"role":"system","content":"You are a 10 years experienced technical interviewer"},
+                {"role":"user","content":prompt}],
+      temperature=0.7)
+    output=response.choices[0].message.content
+    st.write(output)
