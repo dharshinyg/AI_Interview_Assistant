@@ -7,14 +7,14 @@ st.title("AI Interview Assistant")
 
 st.caption("Created by Dharshiny G")
 
-with st.sidebar.expander("Your Profile"):
-  name=st.text_input("Name : Dharshiny G")
-  year=st.text_input("Year : 3rd Year")
-  college=st.text_input("College : SIT")
-  intro=st.text_area("Self Introduction : I am a B.Tech AI&DS student interested in programming.")
+with st.sidebar.expander("My Profile"):
+  name=st.write("Name : Dharshiny G")
+  year=st.write("Year : 3rd Year")
+  college=st.write("College : SIT")
+  intro=st.write("Self Introduction : I am a B.Tech AI&DS student interested in programming.")
 
 with st.sidebar.expander("Project Explanation"):
-  project=st.text_area("Project Description : I have done a project on identifying multiple types of bone fracture using CNN.")
+  project=st.write("Project Description : I have done a project on identifying multiple types of bone fracture using CNN.")
 
 role=st.selectbox("Job role",["Python developer","Java Developer","Data Analyst","Full Stack developer"])
 difficulty=st.selectbox("Difficulty",["Beginner","Intermediate","Advanced"])
